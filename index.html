@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudServer — учебный проект: собственный облачный сервер на Ubuntu, Nginx и Oracle Cloud Free Tier.">
+  <meta name="theme-color" content="#0b1220">
+  <title>CloudServer — учебный облачный сервер</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="CloudServer — на главную">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6.5 6.5 0 0 0 5.2 11.2 4 4 0 0 0 6.5 19h11Z"/>
+          </svg>
+        </span>
+        <span>CloudServer</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#about">О проекте</a>
+        <a href="#stack">Технологии</a>
+        <a href="#roadmap">План</a>
+        <a href="#status">Статус</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Учебный проект · Oracle Cloud Free Tier</p>
+          <h1>Свой облачный сервер — <span class="accent">шаг за шагом</span></h1>
+          <p class="lead">
+            Простой сайт, который живёт на настоящем удалённом сервере в интернете.
+            Ubuntu, Nginx, SSH и HTTPS — без платных сервисов и лишней сложности.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#roadmap">Смотреть план</a>
+            <a class="btn btn-ghost" href="#stack">Технологии</a>
+          </div>
+          <ul class="hero-facts">
+            <li><strong>0 ₽</strong><span>только бесплатные инструменты</span></li>
+            <li><strong>9</strong><span>этапов до запуска</span></li>
+            <li><strong>HTTPS</strong><span>сертификат Let's Encrypt</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span></span><span></span><span></span>
+              <em>ubuntu@cloudserver</em>
+            </div>
+            <pre><code><span class="t-muted"># подключение к серверу</span>
+ssh ubuntu@203.0.113.10
+
+<span class="t-muted"># обновление системы</span>
+sudo apt update &amp;&amp; sudo apt upgrade -y
+
+<span class="t-muted"># установка веб-сервера</span>
+sudo apt install nginx -y
+
+<span class="t-ok">✓ сервер готов к публикации сайта</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">О проекте</p>
+          <h2>Четыре технологии — весь облачный сервер</h2>
+          <p class="section-lead">
+            Каждый компонент решает одну понятную задачу. Вместе они образуют
+            минимальную, но полноценную инфраструктуру для сайта.
+          </p>
+        </header>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="7" rx="2"/>
+                <rect x="3" y="13" width="18" height="7" rx="2"/>
+                <path d="M7 7.5h.01M7 16.5h.01"/>
+              </svg>
+            </span>
+            <h3>Ubuntu Linux</h3>
+            <p>Операционная система сервера. LTS-выпуск получает обновления безопасности пять лет.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+              </svg>
+            </span>
+            <h3>Nginx</h3>
+            <p>Веб-сервер, который отдаёт файлы сайта и принимает HTTPS-соединения.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10" width="16" height="10" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                <path d="M12 14v2"/>
+              </svg>
+            </span>
+            <h3>SSH</h3>
+            <p>Защищённый доступ к серверу по ключу — без паролей и открытых портов администрирования.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4.5 6v6c0 4.4 3.2 7.7 7.5 9 4.3-1.3 7.5-4.6 7.5-9V6L12 3Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <h3>HTTPS</h3>
+            <p>Бесплатный сертификат Let's Encrypt шифрует трафик и подтверждает подлинность сайта.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="stack">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Технологии</p>
+          <h2>Что и зачем используется</h2>
+          <p class="section-lead">
+            Только бесплатные инструменты. Слева — локальная работа на Windows,
+            справа — то, что будет работать на сервере.
+          </p>
+        </header>
+
+        <div class="stack-grid">
+          <div class="stack-column">
+            <h3 class="stack-title">Локально · Windows</h3>
+            <ul class="tech-list">
+              <li><span class="tech-name">Git</span><span class="tech-role">контроль версий</span></li>
+              <li><span class="tech-name">VS Code</span><span class="tech-role">редактор и терминал</span></li>
+              <li><span class="tech-name">OpenSSH</span><span class="tech-role">подключение к серверу</span></li>
+              <li><span class="tech-name">Python</span><span class="tech-role">локальный предпросмотр</span></li>
+            </ul>
+          </div>
+
+          <div class="stack-column">
+            <h3 class="stack-title">Сервер · Ubuntu</h3>
+            <ul class="tech-list">
+              <li><span class="tech-name">Oracle Cloud</span><span class="tech-role">бесплатная виртуальная машина</span></li>
+              <li><span class="tech-name">Nginx</span><span class="tech-role">публикация сайта</span></li>
+              <li><span class="tech-name">ufw + fail2ban</span><span class="tech-role">защита доступа</span></li>
+              <li><span class="tech-name">Certbot</span><span class="tech-role">HTTPS-сертификаты</span></li>
+              <li><span class="tech-name">DuckDNS</span><span class="tech-role">бесплатный домен</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">План разработки</p>
+          <h2>Девять этапов до работающего сайта</h2>
+          <p class="section-lead">
+            Двигаемся последовательно: после каждого этапа есть проверяемый результат.
+          </p>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline-item is-current">
+            <span class="timeline-num">01</span>
+            <div class="timeline-body">
+              <h3>Подготовка Windows <span class="badge">сейчас</span></h3>
+              <p>Установка Git, проверка SSH, создание скелета проекта и локальный предпросмотр.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">02</span>
+            <div class="timeline-body">
+              <h3>Git и GitHub</h3>
+              <p>Первый коммит, удалённый репозиторий и понятная история версий.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">03</span>
+            <div class="timeline-body">
+              <h3>Oracle Cloud</h3>
+              <p>Виртуальная сеть, инстанс Ubuntu и зарезервированный публичный IP-адрес.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">04</span>
+            <div class="timeline-body">
+              <h3>Первый вход по SSH</h3>
+              <p>Подключение по ключу, проверка отпечатка хоста и настройка прав доступа.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">05</span>
+            <div class="timeline-body">
+              <h3>Базовая настройка Ubuntu</h3>
+              <p>Обновления, swap-файл, файрвол ufw, fail2ban и отключение входа по паролю.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">06</span>
+            <div class="timeline-body">
+              <h3>Nginx и публикация</h3>
+              <p>Установка веб-сервера, свой server-блок и доставка файлов сайта из Git.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">07</span>
+            <div class="timeline-body">
+              <h3>Домен и HTTPS</h3>
+              <p>DuckDNS, A-запись на IP сервера, сертификат Let's Encrypt и автопродление.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">08</span>
+            <div class="timeline-body">
+              <h3>Эксплуатация</h3>
+              <p>Мониторинг доступности, резервные копии и регулярные обновления.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">09</span>
+            <div class="timeline-body">
+              <h3>Динамика — опционально</h3>
+              <p>Небольшой бэкенд на Python или Node.js за Nginx, если захочется большего.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="status">
+      <div class="container status-grid">
+        <div>
+          <header class="section-head section-head-left">
+            <p class="eyebrow">Статус проекта</p>
+            <h2>Этап 0 — локальная подготовка</h2>
+            <p class="section-lead">
+              Сайт уже собирается локально. Следующий шаг — Git и репозиторий на GitHub.
+            </p>
+          </header>
+          <ul class="checklist">
+            <li class="is-done">Архитектура согласована</li>
+            <li class="is-done">Выбран стек: статический сайт + Nginx</li>
+            <li class="is-done">Создан скелет страницы</li>
+            <li>Установлен Git</li>
+            <li>Репозиторий на GitHub</li>
+            <li>Сервер Oracle Cloud запущен</li>
+          </ul>
+        </div>
+
+        <aside class="note-card">
+          <h3>Принципы проекта</h3>
+          <ul>
+            <li>Только бесплатные инструменты</li>
+            <li>Минимум компонентов — минимум поломок</li>
+            <li>Каждый шаг объяснён и проверяем</li>
+            <li>Код хранится в Git, а не только на сервере</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 CloudServer · учебный проект</p>
+      <p class="footer-note">Ubuntu · Nginx · SSH · Let's Encrypt</p>
+    </div>
+  </footer>
+</body>
+</html>

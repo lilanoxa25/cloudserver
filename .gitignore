@@ -1,0 +1,19 @@
+# Служебные файлы Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Настройки редакторов
+.vscode/
+.idea/
+*.swp
+*~
+
+# Локальные секреты и переменные окружения
+.env
+.env.*
+!.env.example
+
+# Временные файлы и журналы
+*.log
+*.tmp
