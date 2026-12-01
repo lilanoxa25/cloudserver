@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CloudServer — учебный проект: собственный облачный сервер на Ubuntu, Nginx и Oracle Cloud Free Tier.">
+  <meta name="description" content="CloudServer — учебный проект: собственный облачный сервер на Ubuntu в WSL2, Nginx и Tailscale Funnel. Только бесплатные инструменты.">
   <meta name="theme-color" content="#0b1220">
   <title>CloudServer — учебный облачный сервер</title>
   <link rel="stylesheet" href="css/style.css">
@@ -35,11 +35,12 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Учебный проект · Oracle Cloud Free Tier</p>
+          <p class="eyebrow">Учебный проект · Ubuntu в WSL2 + Tailscale</p>
           <h1>Свой облачный сервер — <span class="accent">шаг за шагом</span></h1>
           <p class="lead">
-            Простой сайт, который живёт на настоящем удалённом сервере в интернете.
-            Ubuntu, Nginx, SSH и HTTPS — без платных сервисов и лишней сложности.
+            Сайт, который открывается из интернета с обычного компьютера.
+            Ubuntu, Nginx, SSH по ключу и публичный HTTPS — без платных сервисов,
+            без банковской карты и без аренды виртуальной машины.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#roadmap">Смотреть план</a>
@@ -47,8 +48,8 @@
           </div>
           <ul class="hero-facts">
             <li><strong>0 ₽</strong><span>только бесплатные инструменты</span></li>
-            <li><strong>9</strong><span>этапов до запуска</span></li>
-            <li><strong>HTTPS</strong><span>сертификат Let's Encrypt</span></li>
+            <li><strong>8/9</strong><span>этапов уже выполнено</span></li>
+            <li><strong>HTTPS</strong><span>публичный адрес Tailscale</span></li>
           </ul>
         </div>
 
@@ -58,8 +59,8 @@
               <span></span><span></span><span></span>
               <em>ubuntu@cloudserver</em>
             </div>
-            <pre><code><span class="t-muted"># подключение к серверу</span>
-ssh ubuntu@203.0.113.10
+            <pre><code><span class="t-muted"># вход на сервер по ключу</span>
+ssh -i ~/.ssh/id_ed25519_wsl ubuntu@localhost
 
 <span class="t-muted"># обновление системы</span>
 sudo apt update &amp;&amp; sudo apt upgrade -y
@@ -67,7 +68,10 @@ sudo apt update &amp;&amp; sudo apt upgrade -y
 <span class="t-muted"># установка веб-сервера</span>
 sudo apt install nginx -y
 
-<span class="t-ok">✓ сервер готов к публикации сайта</span></code></pre>
+<span class="t-muted"># публикация в интернет</span>
+tailscale funnel --bg 80
+
+<span class="t-ok">✓ сайт доступен по HTTPS</span></code></pre>
           </div>
         </div>
       </div>
@@ -128,7 +132,7 @@ sudo apt install nginx -y
               </svg>
             </span>
             <h3>HTTPS</h3>
-            <p>Бесплатный сертификат Let's Encrypt шифрует трафик и подтверждает подлинность сайта.</p>
+            <p>Публичный адрес Tailscale Funnel с шифрованием: трафик защищён, подлинность сайта подтверждена.</p>
           </article>
         </div>
       </div>
@@ -140,8 +144,8 @@ sudo apt install nginx -y
           <p class="eyebrow">Технологии</p>
           <h2>Что и зачем используется</h2>
           <p class="section-lead">
-            Только бесплатные инструменты. Слева — локальная работа на Windows,
-            справа — то, что будет работать на сервере.
+            Только бесплатные инструменты. Слева — работа на Windows,
+            справа — серверная часть, которая работает внутри Ubuntu.
           </p>
         </header>
 
@@ -159,11 +163,11 @@ sudo apt install nginx -y
           <div class="stack-column">
             <h3 class="stack-title">Сервер · Ubuntu</h3>
             <ul class="tech-list">
-              <li><span class="tech-name">Oracle Cloud</span><span class="tech-role">бесплатная виртуальная машина</span></li>
+              <li><span class="tech-name">WSL2</span><span class="tech-role">Ubuntu внутри Windows</span></li>
               <li><span class="tech-name">Nginx</span><span class="tech-role">публикация сайта</span></li>
-              <li><span class="tech-name">ufw + fail2ban</span><span class="tech-role">защита доступа</span></li>
-              <li><span class="tech-name">Certbot</span><span class="tech-role">HTTPS-сертификаты</span></li>
-              <li><span class="tech-name">DuckDNS</span><span class="tech-role">бесплатный домен</span></li>
+              <li><span class="tech-name">OpenSSH</span><span class="tech-role">вход по ключу</span></li>
+              <li><span class="tech-name">systemd</span><span class="tech-role">автозапуск служб</span></li>
+              <li><span class="tech-name">Tailscale Funnel</span><span class="tech-role">публичный HTTPS</span></li>
             </ul>
           </div>
         </div>
@@ -181,60 +185,60 @@ sudo apt install nginx -y
         </header>
 
         <ol class="timeline">
-          <li class="timeline-item is-current">
+          <li class="timeline-item">
             <span class="timeline-num">01</span>
             <div class="timeline-body">
-              <h3>Подготовка Windows <span class="badge">сейчас</span></h3>
-              <p>Установка Git, проверка SSH, создание скелета проекта и локальный предпросмотр.</p>
+              <h3>Подготовка Windows</h3>
+              <p>Git, OpenSSH и скелет статического сайта: разметка, стили, иконка и файл проверки.</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-num">02</span>
             <div class="timeline-body">
               <h3>Git и GitHub</h3>
-              <p>Первый коммит, удалённый репозиторий и понятная история версий.</p>
+              <p>Публичный репозиторий, ветка main, первый коммит и отправка кода на GitHub.</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-num">03</span>
             <div class="timeline-body">
-              <h3>Oracle Cloud</h3>
-              <p>Виртуальная сеть, инстанс Ubuntu и зарезервированный публичный IP-адрес.</p>
+              <h3>Ubuntu в WSL2</h3>
+              <p>Настоящий Linux внутри Windows: установка, пользователь ubuntu и включённый systemd.</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-num">04</span>
             <div class="timeline-body">
-              <h3>Первый вход по SSH</h3>
-              <p>Подключение по ключу, проверка отпечатка хоста и настройка прав доступа.</p>
+              <h3>SSH по ключу</h3>
+              <p>Ключ ed25519, файл authorized_keys и вход на сервер без пароля.</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-num">05</span>
             <div class="timeline-body">
-              <h3>Базовая настройка Ubuntu</h3>
-              <p>Обновления, swap-файл, файрвол ufw, fail2ban и отключение входа по паролю.</p>
+              <h3>Nginx и публикация</h3>
+              <p>Веб-сервер, свой server-блок, сайт прямо из Git и проверка доступности /health.</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-num">06</span>
             <div class="timeline-body">
-              <h3>Nginx и публикация</h3>
-              <p>Установка веб-сервера, свой server-блок и доставка файлов сайта из Git.</p>
+              <h3>Автозапуск и устойчивость</h3>
+              <p>systemd для служб и задача Windows, которая держит WSL включённым после простоя.</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-num">07</span>
             <div class="timeline-body">
-              <h3>Домен и HTTPS</h3>
-              <p>DuckDNS, A-запись на IP сервера, сертификат Let's Encrypt и автопродление.</p>
+              <h3>Публичный HTTPS</h3>
+              <p>Tailscale Funnel: постоянный адрес вида *.ts.net без карты и без настройки роутера.</p>
             </div>
           </li>
-          <li class="timeline-item">
+          <li class="timeline-item is-current">
             <span class="timeline-num">08</span>
             <div class="timeline-body">
-              <h3>Эксплуатация</h3>
-              <p>Мониторинг доступности, резервные копии и регулярные обновления.</p>
+              <h3>Эксплуатация <span class="badge">сейчас</span></h3>
+              <p>Проверки доступности, обновления пакетов и наблюдение за стабильностью сервера.</p>
             </div>
           </li>
           <li class="timeline-item">
@@ -253,18 +257,20 @@ sudo apt install nginx -y
         <div>
           <header class="section-head section-head-left">
             <p class="eyebrow">Статус проекта</p>
-            <h2>Этап 0 — локальная подготовка</h2>
+            <h2>Сайт работает в интернете</h2>
             <p class="section-lead">
-              Сайт уже собирается локально. Следующий шаг — Git и репозиторий на GitHub.
+              Публичный адрес: desktop-32dvd5i.tail26cd8f.ts.net. Сервер работает на этом
+              компьютере — Ubuntu в WSL2, Nginx и туннель Tailscale.
             </p>
           </header>
           <ul class="checklist">
             <li class="is-done">Архитектура согласована</li>
             <li class="is-done">Выбран стек: статический сайт + Nginx</li>
             <li class="is-done">Создан скелет страницы</li>
-            <li>Установлен Git</li>
-            <li>Репозиторий на GitHub</li>
-            <li>Сервер Oracle Cloud запущен</li>
+            <li class="is-done">Git и репозиторий на GitHub</li>
+            <li class="is-done">Ubuntu в WSL2 и SSH по ключу</li>
+            <li class="is-done">Nginx отдаёт сайт, /health отвечает 200</li>
+            <li class="is-done">Публичный HTTPS через Tailscale Funnel</li>
           </ul>
         </div>
 
@@ -284,7 +290,7 @@ sudo apt install nginx -y
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© 2026 CloudServer · учебный проект</p>
-      <p class="footer-note">Ubuntu · Nginx · SSH · Let's Encrypt</p>
+      <p class="footer-note">Ubuntu · Nginx · SSH · Tailscale</p>
     </div>
   </footer>
 </body>
