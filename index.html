@@ -22,12 +22,22 @@
         </span>
         <span>CloudServer</span>
       </a>
-      <nav class="nav" aria-label="Основная навигация">
-        <a href="#about">О проекте</a>
-        <a href="#stack">Технологии</a>
-        <a href="#roadmap">План</a>
-        <a href="#status">Статус</a>
-      </nav>
+      <div class="header-right">
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="#live">Проверка</a>
+          <a href="#about">О проекте</a>
+          <a href="#stack">Технологии</a>
+          <a href="#roadmap">План</a>
+          <a href="#status">Статус</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Сменить цветовую тему" title="Сменить цвет">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 0 0 18"/>
+            <path d="M12 7.5a4.5 4.5 0 0 1 0 9"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -43,8 +53,8 @@
             без банковской карты и без аренды виртуальной машины.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#roadmap">Смотреть план</a>
-            <a class="btn btn-ghost" href="#stack">Технологии</a>
+            <a class="btn btn-primary" href="#live">Проверить сервер</a>
+            <a class="btn btn-ghost" href="#roadmap">Смотреть план</a>
           </div>
           <ul class="hero-facts">
             <li><strong>0 ₽</strong><span>только бесплатные инструменты</span></li>
@@ -77,6 +87,32 @@ tailscale funnel --bg 80
       </div>
     </section>
 
+    <section class="section section-alt" id="live">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Проверка вживую</p>
+          <h2>Отправьте запрос на сервер</h2>
+          <p class="section-lead">
+            Каждая кнопка делает настоящий HTTP-запрос к этому серверу. Nginx
+            обрабатывает его и возвращает код ответа, заголовки и тело. Можно
+            проверить и несуществующую страницу — сервер честно ответит 404.
+          </p>
+        </header>
+
+        <div class="tester">
+          <div class="tester-actions" role="group" aria-label="Выбор запроса">
+            <button class="btn btn-primary" type="button" data-path="/">GET /</button>
+            <button class="btn btn-ghost" type="button" data-path="/health">GET /health</button>
+            <button class="btn btn-ghost" type="button" data-path="/css/style.css">GET /css/style.css</button>
+            <button class="btn btn-ghost" type="button" data-path="/no-such-page">GET /no-such-page</button>
+          </div>
+          <div class="tester-output" aria-live="polite">
+            <div class="tester-empty">Нажмите любую кнопку — здесь появится настоящий ответ сервера.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="about">
       <div class="container">
         <header class="section-head">
@@ -89,7 +125,7 @@ tailscale funnel --bg 80
         </header>
 
         <div class="cards">
-          <article class="card">
+          <article class="card" role="button" tabindex="0" data-title="Ubuntu Linux" data-body="Настоящий Linux внутри Windows через WSL2. LTS-выпуск получает обновления безопасности пять лет. Здесь работают Nginx, SSH и systemd." data-cmd="wsl -l -v">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="7" rx="2"/>
@@ -101,7 +137,7 @@ tailscale funnel --bg 80
             <p>Операционная система сервера. LTS-выпуск получает обновления безопасности пять лет.</p>
           </article>
 
-          <article class="card">
+          <article class="card" role="button" tabindex="0" data-title="Nginx" data-body="Веб-сервер, который отдаёт файлы сайта и отвечает на /health. Конфигурация хранится в /etc/nginx/sites-available/cloudserver." data-cmd="sudo nginx -t && sudo systemctl status nginx">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"/>
@@ -112,7 +148,7 @@ tailscale funnel --bg 80
             <p>Веб-сервер, который отдаёт файлы сайта и принимает HTTPS-соединения.</p>
           </article>
 
-          <article class="card">
+          <article class="card" role="button" tabindex="0" data-title="SSH" data-body="Вход на сервер по ключу ed25519 — без пароля. Приватный ключ не покидает Ubuntu и никогда не попадает в репозиторий." data-cmd="ssh -i ~/.ssh/id_ed25519_wsl ubuntu@localhost">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="4" y="10" width="16" height="10" rx="2"/>
@@ -124,7 +160,7 @@ tailscale funnel --bg 80
             <p>Защищённый доступ к серверу по ключу — без паролей и открытых портов администрирования.</p>
           </article>
 
-          <article class="card">
+          <article class="card" role="button" tabindex="0" data-title="HTTPS" data-body="Публичный адрес Tailscale Funnel. Входная точка и сертификат — на стороне Tailscale, до компьютера трафик идёт по шифрованному туннелю." data-cmd="tailscale funnel status">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3 4.5 6v6c0 4.4 3.2 7.7 7.5 9 4.3-1.3 7.5-4.6 7.5-9V6L12 3Z"/>
@@ -293,5 +329,16 @@ tailscale funnel --bg 80
       <p class="footer-note">Ubuntu · Nginx · SSH · Tailscale</p>
     </div>
   </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-close aria-label="Закрыть окно">×</button>
+      <h3 id="modal-title"></h3>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js" defer></script>
 </body>
 </html>
